@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Saveur de Majda | Livraison de repas sur WhatsApp</title>
+  <!-- Google Fonts & Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fef9f0;
+      color: #2c2418;
+      scroll-behavior: smooth;
+      line-height: 1.4;
+    }
+
+    /* overlay + fond d'écran principal */
+    .hero-bg {
+      background: linear-gradient(135deg, rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.4)), url('https://ik.imagekit.io/t7f24dkfq/site%20cuisine/C1.png');
+      background-size: cover;
+      background-position: center 30%;
+      background-repeat: no-repeat;
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .hero-content {
+      max-width: 900px;
+      padding: 2rem;
+      color: white;
+      text-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      backdrop-filter: brightness(1.05);
+    }
+
+    .hero-content h1 {
+      font-size: 4.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-content p {
+      font-size: 1.3rem;
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+      opacity: 0.95;
+    }
+
+    .btn-wa {
+      background-color: #25D366;
+      color: white;
+      padding: 1rem 2.5rem;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1.2rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.25s ease;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn-wa:hover {
+      background-color: #1da851;
+      transform: scale(1.02);
+      box-shadow: 0 15px 25px rgba(0,0,0,0.25);
+    }
+
+    /* categories */
+    .section {
+      padding: 4rem 2rem;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      color: #d64b2c;
+      position: relative;
+      display: inline-block;
+      width: 100%;
+    }
+
+    .section-title:after {
+      content: '';
+      display: block;
+      width: 90px;
+      height: 4px;
+      background: #f7b05e;
+      margin: 0.6rem auto 0;
+      border-radius: 4px;
+    }
+
+    .subhead {
+      text-align: center;
+      color: #5a4a36;
+      margin-bottom: 3rem;
+      font-size: 1.1rem;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: 2rem;
+      overflow: hidden;
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+      transition: transform 0.2s ease, box-shadow 0.2s;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 28px 35px -14px rgba(0,0,0,0.2);
+    }
+
+    .card-img {
+      height: 210px;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      transition: all 0.3s;
+    }
+
+    .card-content {
+      padding: 1.5rem 1.2rem 1.4rem;
+    }
+
+    .card-category {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: #d64b2c;
+      letter-spacing: 1px;
+      margin-bottom: 0.5rem;
+    }
+
+    .card-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+      line-height: 1.2;
+    }
+
+    .card-desc {
+      color: #5f5343;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+      line-height: 1.4;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 0.8rem 0 1rem;
+    }
+
+    .price {
+      background: #fef0e0;
+      padding: 0.3rem 0.9rem;
+      border-radius: 40px;
+      font-weight: 700;
+      color: #b5411f;
+      font-size: 0.9rem;
+    }
+
+    .price span {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #c7401a;
+    }
+
+    .order-sm-btn {
+      background: #2c2418;
+      color: white;
+      border: none;
+      padding: 0.7rem 1rem;
+      border-radius: 40px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      font-size: 0.9rem;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+
+    .order-sm-btn i {
+      font-size: 1rem;
+    }
+
+    .order-sm-btn:hover {
+      background: #d64b2c;
+    }
+
+    /* quantity selector modal style */
+    .modal-qty {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      visibility: hidden;
+      opacity: 0;
+      transition: 0.2s;
+    }
+
+    .modal-qty.active {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .modal-card {
+      background: white;
+      max-width: 420px;
+      width: 90%;
+      border-radius: 2rem;
+      padding: 1.8rem;
+      text-align: center;
+      box-shadow: 0 30px 40px rgba(0,0,0,0.3);
+    }
+
+    .modal-card h3 {
+      font-size: 1.7rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .modal-card p {
+      color: #6b5a48;
+      margin-bottom: 1rem;
+    }
+
+    .qty-options {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin: 1.5rem 0;
+    }
+
+    .qty-btn {
+      background: #f2e2d0;
+      border: none;
+      padding: 0.6rem 1.5rem;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.1s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 100px;
+    }
+
+    .qty-btn small {
+      font-weight: normal;
+      font-size: 0.75rem;
+      color: #b45a3a;
+    }
+
+    .qty-btn.selected {
+      background: #d64b2c;
+      color: white;
+    }
+    .qty-btn.selected small {
+      color: #ffefdf;
+    }
+
+    .confirm-order {
+      background: #25D366;
+      width: 100%;
+      border: none;
+      padding: 0.8rem;
+      border-radius: 60px;
+      font-weight: bold;
+      color: white;
+      font-size: 1rem;
+      margin-top: 0.5rem;
+      cursor: pointer;
+    }
+
+    .close-modal {
+      margin-top: 12px;
+      background: transparent;
+      border: none;
+      text-decoration: underline;
+      color: gray;
+      cursor: pointer;
+    }
+
+    footer {
+      background: #1e1912;
+      color: #e7dac8;
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 700px) {
+      .hero-content h1 { font-size: 2.5rem; }
+      .section { padding: 2.5rem 1.2rem; }
+      .card-title { font-size: 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO avec fond d'écran C1 -->
+<div class="hero-bg">
+  <div class="hero-content">
+    <h1>Saveur de Majda</h1>
+    <p>Des plats faits maison, livrés chez vous avec amour et authenticité</p>
+    <a href="#" id="heroOrderBtn" class="btn-wa">
+      <i class="fab fa-whatsapp"></i> Commander via WhatsApp
+    </a>
+    <div style="margin-top: 1.8rem; font-size: 0.9rem;">
+      <i class="fas fa-motorcycle"></i> Livraison rapide &nbsp;|&nbsp; 
+      <i class="fas fa-utensils"></i> Plat principal / Salade / Dessert
+    </div>
+  </div>
+</div>
+
+<!-- Section Catégories / Repas -->
+<div class="section" id="menu">
+  <h2 class="section-title">✨ Nos délices ✨</h2>
+  <div class="subhead">Chaque plat est préparé avec des ingrédients frais. Cliquez sur "Commander" pour choisir la quantité (1 ou 2 personnes).</div>
+  
+  <div class="category-grid" id="menuGrid"></div>
+</div>
+
+<footer>
+  <i class="fab fa-whatsapp"></i> Commandes uniquement par WhatsApp — Saveur de Majda <br>
+  Paiement à la livraison | Plats élaborés avec passion ❤️
+</footer>
+
+<!-- MODAL pour choix quantité personne -->
+<div id="qtyModal" class="modal-qty">
+  <div class="modal-card">
+    <h3 id="modalItemName">Plat</h3>
+    <p>Choisissez le nombre de personnes</p>
+    <div class="qty-options" id="qtyOptionsContainer">
+      <!-- dynamique -->
+    </div>
+    <button id="confirmModalBtn" class="confirm-order"><i class="fab fa-whatsapp"></i> Finaliser la commande</button>
+    <button id="closeModalBtn" class="close-modal">Annuler</button>
+  </div>
+</div>
+
+<script>
+  // ---------- BASE DE DONNÉES DES REPAS (catégories, images, prix pour 1 personne / 2 personnes) ----------
+  const meals = [
+    {
+      id: 1,
+      name: "Poulet rôti aux épices",
+      category: "Plat principal",
+      categoryIcon: "🍗",
+      desc: "Poulet fermier mariné, pommes de terre grenailles, sauce secrète.",
+      image: "https://ik.imagekit.io/t7f24dkfq/site%20cuisine/C5.png",
+      price1: 75,    // DH 1 personne
+      price2: 130     // DH 2 personnes
+    },
+    {
+      id: 2,
+      name: "Viande hachée & Kefta",
+      category: "Plat principal",
+      categoryIcon: "🥩",
+      desc: "Kefta parfumée au persil, oignons caramélisés, riz ou pain maison.",
+      image: "https://ik.imagekit.io/t7f24dkfq/site%20cuisine/C4.png",
+      price1: 80,
+      price2: 145
+    },
+    {
+      id: 3,
+      name: "Sandwich Mixte",
+      category: "Sandwich",
+      categoryIcon: "🥙",
+      desc: "Pain artisanal, poulet, viande hachée, salade, sauce blanche maison.",
+      image: "https://ik.imagekit.io/t7f24dkfq/site%20cuisine/C3.png",
+      price1: 45,
+      price2: 85
+    },
+    {
+      id: 4,
+      name: "Salade Méditerranéenne",
+      category: "Salade",
+      categoryIcon: "🥗",
+      desc: "Concombre, tomate, feta, olives, origan, huile d'olive extra vierge.",
+      image: "https://ik.imagekit.io/t7f24dkfq/site%20cuisine/C2.png",
+      price1: 40,
+      price2: 70
+    },
+    {
+      id: 5,
+      name: "Dessert : Cheesecake oriental",
+      category: "Dessert",
+      categoryIcon: "🍰",
+      desc: "Cheesecake à la fleur d'oranger, crumble pistache, miel.",
+      image: "https://ik.imagekit.io/t7f24dkfq/c6.png",
+      price1: 35,
+      price2: 65
+    },
+    {
+      id: 6,
+      name: "Sandwich Poulet Croustillant",
+      category: "Sandwich",
+      categoryIcon: "🍔",
+      desc: "Filet de poulet pané, sauce fromagère, laitue, tomate.",
+      image: "https://ik.imagekit.io/t7f24dkfq/site%20cuisine/C5.png", // réutilisation d'une image savoureuse
+      price1: 48,
+      price2: 90
+    }
+  ];
+
+  // Référence du modal et variables globales
+  let currentMeal = null;
+  let selectedQuantity = 1; // 1 = 1 personne, 2 = 2 personnes
+  const modal = document.getElementById('qtyModal');
+  const modalItemNameSpan = document.getElementById('modalItemName');
+  const qtyOptionsDiv = document.getElementById('qtyOptionsContainer');
+  const confirmBtn = document.getElementById('confirmModalBtn');
+  const closeModalBtn = document.getElementById('closeModalBtn');
+
+  // Rendu des cartes menu
+  function renderMenu() {
+    const grid = document.getElementById('menuGrid');
+    if (!grid) return;
+    grid.innerHTML = '';
+    meals.forEach(meal => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.setAttribute('data-id', meal.id);
+      // image background
+      card.innerHTML = `
+        <div class="card-img" style="background-image: url('${meal.image}');"></div>
+        <div class="card-content">
+          <div class="card-category"><i class="fas fa-tag"></i> ${meal.categoryIcon} ${meal.category}</div>
+          <div class="card-title">${meal.name}</div>
+          <div class="card-desc">${meal.desc}</div>
+          <div class="price-row">
+            <div class="price"><i class="fas fa-user"></i> 1 pers: <span>${meal.price1} DH</span></div>
+            <div class="price"><i class="fas fa-users"></i> 2 pers: <span>${meal.price2} DH</span></div>
+          </div>
+          <button class="order-sm-btn" data-name="${meal.name}" data-id="${meal.id}">
+            <i class="fab fa-whatsapp"></i> Commander ce plat
+          </button>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+
+    // Attacher événements aux boutons commander
+    document.querySelectorAll('.order-sm-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const mealId = parseInt(btn.getAttribute('data-id'));
+        const mealObj = meals.find(m => m.id === mealId);
+        if (mealObj) {
+          openQuantityModal(mealObj);
+        }
+      });
+    });
+  }
+
+  // Ouvrir modal avec le repas choisi
+  function openQuantityModal(meal) {
+    currentMeal = meal;
+    selectedQuantity = 1; // reset par défaut 1 personne
+    modalItemNameSpan.innerText = `${meal.name} (${meal.category})`;
+    // Créer les options 1 personne / 2 personnes
+    qtyOptionsDiv.innerHTML = `
+      <button class="qty-btn" data-qty="1">
+        <i class="fas fa-user"></i> 1 personne
+        <small>${meal.price1} DH</small>
+      </button>
+      <button class="qty-btn" data-qty="2">
+        <i class="fas fa-user-friends"></i> 2 personnes
+        <small>${meal.price2} DH</small>
+      </button>
+    `;
+    // Mettre en surbrillance selon selectedQuantity
+    highlightQty(selectedQuantity);
+    // Ajouter event listeners aux nouveaux boutons
+    document.querySelectorAll('.qty-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const qtyVal = parseInt(btn.getAttribute('data-qty'));
+        if (qtyVal === 1 || qtyVal === 2) {
+          selectedQuantity = qtyVal;
+          highlightQty(selectedQuantity);
+        }
+      });
+    });
+    modal.classList.add('active');
+  }
+
+  function highlightQty(qty) {
+    const btns = document.querySelectorAll('.qty-btn');
+    btns.forEach(btn => {
+      const val = parseInt(btn.getAttribute('data-qty'));
+      if (val === qty) {
+        btn.classList.add('selected');
+      } else {
+        btn.classList.remove('selected');
+      }
+    });
+  }
+
+  // Générer le message WhatsApp personnalisé avec le prix selon quantité
+  function generateWhatsAppMessage(meal, personnes) {
+    let totalPrice = (personnes === 1) ? meal.price1 : meal.price2;
+    let personneTexte = (personnes === 1) ? "1 personne" : "2 personnes";
+    // message propre, bien formaté pour le restaurateur
+    let msg = `🍽️ *Commande Saveur de Majda* 🍽️%0A%0A`;
+    msg += `✅ *Plat :* ${meal.name}%0A`;
+    msg += `👥 *Quantité :* ${personneTexte}%0A`;
+    msg += `💰 *Prix total :* ${totalPrice} DH%0A%0A`;
+    msg += `📦 *Livraison à domicile* via WhatsApp%0A`;
+    msg += `📍 Merci de préciser votre adresse en réponse à ce message. %0A%0A`;
+    msg += `🔸 *Paiement à la livraison* 🔸%0A`;
+    msg += `🙏 Saveur de Majda vous remercie !`;
+    return msg;
+  }
+
+  // action finale : redirection WhatsApp
+  function sendOrderToWhatsApp() {
+    if (!currentMeal) return;
+    const phoneNumber = "212600000000"; // Numéro de téléphone professionnel (exemple Maroc, à remplacer par le vrai numéro du restaurateur)
+    // Pour une démo professionnelle, on met un numéro fictif mais fonctionnel (vous devrez le modifier)
+    // Conseil: remplacer par le numéro du commerce "0612345678" format international sans +
+    const whatsappUrl = `https://wa.me/${phoneNumber}?text=${generateWhatsAppMessage(currentMeal, selectedQuantity)}`;
+    window.open(whatsappUrl, '_blank');
+    modal.classList.remove('active');
+    currentMeal = null;
+  }
+
+  // Event listeners pour modal
+  confirmBtn.addEventListener('click', () => {
+    if (currentMeal) {
+      sendOrderToWhatsApp();
+    } else {
+      modal.classList.remove('active');
+    }
+  });
+
+  closeModalBtn.addEventListener('click', () => {
+    modal.classList.remove('active');
+    currentMeal = null;
+  });
+
+  // clic sur le hero bouton commander général
+  const heroBtn = document.getElementById('heroOrderBtn');
+  if (heroBtn) {
+    heroBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      // redirection directe vers whatsapp avec message générique invitant à choisir depuis le menu
+      const phoneNumber = "212600000000";
+      const genericMsg = "Bonjour Saveur de Majda ! Je souhaite passer commande. Je vais choisir dans votre menu délicieux 🍲%0A%0APouvez-vous m'indiquer les plats du jour ?";
+      window.open(`https://wa.me/${phoneNumber}?text=${genericMsg}`, '_blank');
+    });
+  }
+
+  // fermer modal si clic sur overlay
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) {
+      modal.classList.remove('active');
+      currentMeal = null;
+    }
+  });
+
+  // Rendu initial
+  renderMenu();
+</script>
+</body>
+</html>
